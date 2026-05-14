@@ -1,0 +1,33 @@
+Growth Math — Proprietary License
+
+Copyright (c) 2026 Global One Digital. All rights reserved.
+
+Source code is provided publicly for the following purposes only:
+
+  1. INSPECTION — users may read the source to verify privacy claims and
+     understand calculator math before installing the extension.
+
+  2. SELF-INSTALLATION — users may clone the repository and sideload
+     the extension into their own browser via developer mode.
+
+  3. ISSUE REPORTING — users may report bugs, suggest features, or
+     propose improvements via GitHub Issues.
+
+NOT GRANTED by this license:
+
+  - Redistribution, packaging, or republishing under a different name
+  - Modification for commercial use without prior written consent
+  - Removing or altering the Global One Digital attribution and links
+  - Submitting forks to browser extension stores under any name
+  - Selling the source code or compiled extension
+
+For commercial use, white-labeling, or distribution rights, contact:
+  https://development-web.com/contacts/
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

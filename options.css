@@ -1,0 +1,36 @@
+/* Growth Math options page — extracted from inline <style> for Firefox MV3
+ * strict-CSP compliance. Imported on top of popup.css base styles. */
+body {
+  width: 100%;
+  max-width: 560px;
+  min-height: auto;
+  padding: 20px;
+}
+.options-title {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.options-subtitle {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 10px;
+}
+.lang-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 14px;
+}
+.lang-row label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.options-lang-select {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.options-link-row {
+  margin-top: 24px;
+  font-size: 12px;
+}

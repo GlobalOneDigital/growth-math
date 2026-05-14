@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Growth Math</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <div class="brand">
+        <img src="icons/icon-32.png" alt="" class="brand__logo">
+        <div class="brand__text">
+          <div class="brand__title" data-i18n="app_title">Growth Math</div>
+          <div class="brand__subtitle" data-i18n="app_subtitle">B2B SaaS Marketing Calculators by Global One Digital</div>
+        </div>
+      </div>
+      <div class="lang-switch">
+        <label for="lang-select" class="visually-hidden" data-i18n="language_label">Language</label>
+        <select id="lang-select" class="lang-switch__select">
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+        </select>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Calculators">
+      <button class="tab tab--active" role="tab" data-tab="seo-roi" aria-selected="true" data-i18n="tab_seo_roi">SEO ROI</button>
+      <button class="tab" role="tab" data-tab="automation" data-i18n="tab_automation">Automation</button>
+      <button class="tab" role="tab" data-tab="cac-ltv" data-i18n="tab_cac_ltv">CAC + LTV</button>
+      <button class="tab" role="tab" data-tab="ab-test" data-i18n="tab_ab_test">A/B Test</button>
+      <button class="tab" role="tab" data-tab="saas-pricing" data-i18n="tab_saas_pricing">SaaS Pricing</button>
+      <span class="tab__sep" aria-hidden="true"></span>
+      <button class="tab tab--info" role="tab" data-tab="how-to-use" data-i18n="tab_how_to_use">How to Use</button>
+      <button class="tab tab--info" role="tab" data-tab="glossary" data-i18n="tab_glossary">Glossary</button>
+      <button class="tab tab--info" role="tab" data-tab="about" data-i18n="tab_about">About</button>
+    </nav>
+
+    <main class="panels">
+
+      <!-- ─── SEO ROI ─── -->
+      <section class="panel panel--active" id="panel-seo-roi" role="tabpanel">
+        <form class="calc" data-calc="seo-roi" autocomplete="off" novalidate>
+          <div class="grid">
+            <label class="field">
+              <span class="field__label" data-i18n="seo_target_keywords">Target keywords (count)</span>
+              <input type="number" name="keywords" value="30" min="1" max="1000">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="seo_search_volume">Avg monthly searches per keyword</span>
+              <input type="number" name="volume" value="800" min="0" max="1000000">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="seo_target_position">Target SERP position</span>
+              <input type="number" name="position" value="5" min="1" max="20" step="1">
+              <span class="field__help" data-i18n="seo_target_position_help">Pos 1 = ~32% CTR, Pos 3 = ~10%, Pos 5 = ~6%, Pos 10 = ~2%</span>
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="seo_conv_rate">Visitor-to-lead conversion rate %</span>
+              <input type="number" name="convVisitor" value="2.5" min="0" max="100" step="0.1">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="seo_lead_to_deal">Lead-to-deal conversion rate %</span>
+              <input type="number" name="convLead" value="15" min="0" max="100" step="0.1">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="seo_avg_deal_size">Average deal size ($)</span>
+              <input type="number" name="dealSize" value="12000" min="0" step="100">
+            </label>
+            <label class="field field--span-2">
+              <span class="field__label" data-i18n="seo_monthly_spend">Monthly SEO investment ($)</span>
+              <input type="number" name="spend" value="6000" min="0" step="100">
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn--primary" data-i18n="btn_calculate">Calculate</button>
+            <button type="reset" class="btn btn--ghost" data-i18n="btn_reset">Reset</button>
+          </div>
+        </form>
+        <div class="results" data-results="seo-roi" hidden>
+          <div class="results__row"><span class="results__label" data-i18n="seo_result_traffic">Estimated monthly organic visits</span><span class="results__value" data-result="traffic">—</span></div>
+          <div class="results__row"><span class="results__label" data-i18n="seo_result_leads">Estimated monthly leads</span><span class="results__value" data-result="leads">—</span></div>
+          <div class="results__row"><span class="results__label" data-i18n="seo_result_deals">Estimated monthly closed deals</span><span class="results__value" data-result="deals">—</span></div>
+          <div class="results__row results__row--accent"><span class="results__label" data-i18n="seo_result_revenue">Estimated monthly revenue</span><span class="results__value" data-result="revenue">—</span></div>
+          <div class="results__row"><span class="results__label" data-i18n="seo_result_breakeven">Break-even month</span><span class="results__value" data-result="breakeven">—</span></div>
+          <div class="results__row results__row--accent"><span class="results__label" data-i18n="seo_result_yearly_roi">12-month ROI</span><span class="results__value" data-result="roi">—</span></div>
+          <button class="btn btn--copy" data-copy="seo-roi" data-i18n="btn_copy_result">Copy Result</button>
+        </div>
+      </section>
+
+      <!-- ─── Automation ─── -->
+      <section class="panel" id="panel-automation" role="tabpanel">
+        <form class="calc" data-calc="automation" autocomplete="off" novalidate>
+          <div class="grid">
+            <label class="field">
+              <span class="field__label" data-i18n="auto_tasks_per_week">Tasks per week</span>
+              <input type="number" name="tasksPerWeek" value="200" min="0">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="auto_minutes_per_task">Minutes per task</span>
+              <input type="number" name="minutesPerTask" value="8" min="0" step="0.5">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="auto_hourly_rate">Hourly rate ($)</span>
+              <input type="number" name="hourlyRate" value="45" min="0" step="1">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="auto_error_rate">Manual error rate (%)</span>
+              <input type="number" name="errorRate" value="4" min="0" max="100" step="0.5">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="auto_error_cost">Avg cost per error ($)</span>
+              <input type="number" name="errorCost" value="60" min="0" step="1">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="auto_build_cost">One-time build cost ($)</span>
+              <input type="number" name="buildCost" value="40000" min="0" step="500">
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn--primary" data-i18n="btn_calculate">Calculate</button>
+            <button type="reset" class="btn btn--ghost" data-i18n="btn_reset">Reset</button>
+          </div>
+        </form>
+        <div class="results" data-results="automation" hidden>
+          <div class="results__row"><span class="results__label" data-i18n="auto_result_hours">Hours freed per month</span><span class="results__value" data-result="hours">—</span></div>
+          <div class="results__row"><span class="results__label" data-i18n="auto_result_labor">Monthly labor savings</span><span class="results__value" data-result="labor">—</span></div>
+          <div class="results__row"><span class="results__label" data-i18n="auto_result_error_savings">Monthly error-cost savings</span><span class="results__value" data-result="errorSavings">—</span></div>
+          <div class="results__row results__row--accent"><span class="results__label" data-i18n="auto_result_total">Total monthly savings</span><span class="results__value" data-result="total">—</span></div>
+          <div class="results__row"><span class="results__label" data-i18n="auto_result_payback">Payback period (months)</span><span class="results__value" data-result="payback">—</span></div>
+          <div class="results__row results__row--accent"><span class="results__label" data-i18n="auto_result_3yr">3-year net savings</span><span class="results__value" data-result="threeYear">—</span></div>
+          <button class="btn btn--copy" data-copy="automation" data-i18n="btn_copy_result">Copy Result</button>
+        </div>
+      </section>
+
+      <!-- ─── CAC + LTV ─── -->
+      <section class="panel" id="panel-cac-ltv" role="tabpanel">
+        <form class="calc" data-calc="cac-ltv" autocomplete="off" novalidate>
+          <div class="grid">
+            <label class="field">
+              <span class="field__label" data-i18n="cac_marketing_spend">Monthly marketing + sales spend ($)</span>
+              <input type="number" name="spend" value="50000" min="0" step="1000">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="cac_new_customers">New customers per month</span>
+              <input type="number" name="customers" value="25" min="1">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="cac_mrr_per_customer">Average MRR per customer ($)</span>
+              <input type="number" name="mrr" value="450" min="0" step="10">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="cac_gross_margin">Gross margin (%)</span>
+              <input type="number" name="margin" value="80" min="0" max="100" step="1">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="cac_monthly_churn">Monthly churn rate (%)</span>
+              <input type="number" name="churn" value="3" min="0.1" max="100" step="0.1">
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn--primary" data-i18n="btn_calculate">Calculate</button>
+            <button type="reset" class="btn btn--ghost" data-i18n="btn_reset">Reset</button>
+          </div>
+        </form>
+        <div class="results" data-results="cac-ltv" hidden>
+          <div class="results__row"><span class="results__label" data-i18n="cac_result_cac">Customer Acquisition Cost (CAC)</span><span class="results__value" data-result="cac">—</span></div>
+          <div class="results__row"><span class="results__label" data-i18n="cac_result_ltv">Lifetime Value (LTV)</span><span class="results__value" data-result="ltv">—</span></div>
+          <div class="results__row results__row--accent"><span class="results__label" data-i18n="cac_result_ratio">LTV : CAC ratio</span><span class="results__value" data-result="ratio">—</span></div>
+          <div class="results__row"><span class="results__label" data-i18n="cac_result_payback">CAC payback (months)</span><span class="results__value" data-result="payback">—</span></div>
+          <div class="results__row results__row--accent"><span class="results__label" data-i18n="cac_result_grade">Grade</span><span class="results__value" data-result="grade">—</span></div>
+          <button class="btn btn--copy" data-copy="cac-ltv" data-i18n="btn_copy_result">Copy Result</button>
+        </div>
+      </section>
+
+      <!-- ─── A/B Test Sample Size ─── -->
+      <section class="panel" id="panel-ab-test" role="tabpanel">
+        <form class="calc" data-calc="ab-test" autocomplete="off" novalidate>
+          <div class="grid">
+            <label class="field">
+              <span class="field__label" data-i18n="ab_baseline">Baseline conversion rate (%)</span>
+              <input type="number" name="baseline" value="3.5" min="0.01" max="100" step="0.1">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="ab_mde">Minimum detectable effect (% relative)</span>
+              <input type="number" name="mde" value="10" min="1" max="100" step="1">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="ab_confidence">Confidence level (%)</span>
+              <select name="confidence">
+                <option value="90">90</option>
+                <option value="95" selected>95</option>
+                <option value="99">99</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="ab_power">Statistical power (%)</span>
+              <select name="power">
+                <option value="80" selected>80</option>
+                <option value="85">85</option>
+                <option value="90">90</option>
+              </select>
+            </label>
+            <label class="field field--span-2">
+              <span class="field__label" data-i18n="ab_daily_visitors">Daily visitors per variant</span>
+              <input type="number" name="daily" value="500" min="1">
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn--primary" data-i18n="btn_calculate">Calculate</button>
+            <button type="reset" class="btn btn--ghost" data-i18n="btn_reset">Reset</button>
+          </div>
+        </form>
+        <div class="results" data-results="ab-test" hidden>
+          <div class="results__row results__row--accent"><span class="results__label" data-i18n="ab_result_sample">Sample size per variant</span><span class="results__value" data-result="sample">—</span></div>
+          <div class="results__row"><span class="results__label" data-i18n="ab_result_total">Total sample size (both variants)</span><span class="results__value" data-result="total">—</span></div>
+          <div class="results__row"><span class="results__label" data-i18n="ab_result_days">Days to reach significance</span><span class="results__value" data-result="days">—</span></div>
+          <div class="results__row results__row--accent"><span class="results__label" data-i18n="ab_result_weeks">Weeks to reach significance</span><span class="results__value" data-result="weeks">—</span></div>
+          <button class="btn btn--copy" data-copy="ab-test" data-i18n="btn_copy_result">Copy Result</button>
+        </div>
+      </section>
+
+      <!-- ─── SaaS Pricing ─── -->
+      <section class="panel" id="panel-saas-pricing" role="tabpanel">
+        <form class="calc" data-calc="saas-pricing" autocomplete="off" novalidate>
+          <div class="grid">
+            <label class="field">
+              <span class="field__label" data-i18n="saas_starter_price">Starter price ($/mo)</span>
+              <input type="number" name="starterPrice" value="49" min="0" step="1">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="saas_growth_price">Growth price ($/mo)</span>
+              <input type="number" name="growthPrice" value="299" min="0" step="1">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="saas_enterprise_price">Enterprise price ($/mo)</span>
+              <input type="number" name="enterprisePrice" value="999" min="0" step="1">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="saas_starter_pct">Starter mix (%)</span>
+              <input type="number" name="starterPct" value="55" min="0" max="100" step="1">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="saas_growth_pct">Growth mix (%)</span>
+              <input type="number" name="growthPct" value="35" min="0" max="100" step="1">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="saas_enterprise_pct">Enterprise mix (%)</span>
+              <input type="number" name="enterprisePct" value="10" min="0" max="100" step="1">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="saas_customers_month">New customers per month</span>
+              <input type="number" name="customers" value="20" min="0">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="saas_monthly_churn">Monthly churn (%)</span>
+              <input type="number" name="churn" value="3" min="0" max="100" step="0.1">
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn--primary" data-i18n="btn_calculate">Calculate</button>
+            <button type="reset" class="btn btn--ghost" data-i18n="btn_reset">Reset</button>
+          </div>
+        </form>
+        <div class="results" data-results="saas-pricing" hidden>
+          <div class="results__row"><span class="results__label" data-i18n="saas_result_arpu">Average revenue per user (ARPU)</span><span class="results__value" data-result="arpu">—</span></div>
+          <div class="results__row"><span class="results__label" data-i18n="saas_result_mrr_y1">MRR after 12 months</span><span class="results__value" data-result="mrrY1">—</span></div>
+          <div class="results__row results__row--accent"><span class="results__label" data-i18n="saas_result_arr_y1">ARR after 12 months</span><span class="results__value" data-result="arrY1">—</span></div>
+          <div class="results__row results__row--accent"><span class="results__label" data-i18n="saas_result_arr_y3">ARR after 36 months</span><span class="results__value" data-result="arrY3">—</span></div>
+          <button class="btn btn--copy" data-copy="saas-pricing" data-i18n="btn_copy_result">Copy Result</button>
+        </div>
+      </section>
+
+      <!-- ─── How to Use ─── -->
+      <section class="panel panel--info" id="panel-how-to-use" role="tabpanel">
+        <div class="info">
+          <article class="info-block">
+            <h3 class="info-block__title" data-i18n="howto_intro_title">Quick start in 30 seconds</h3>
+            <p class="info-block__body" data-i18n="howto_intro_body">Pick one of the five calculator tabs above, fill the inputs with your real numbers, press Calculate, copy the result.</p>
+          </article>
+          <article class="info-block">
+            <h3 class="info-block__title" data-i18n="howto_seo_title">SEO ROI Calculator</h3>
+            <p class="info-block__body" data-i18n="howto_seo_body">Enter keywords, search volume, target position, conversion rates, deal size, monthly spend.</p>
+          </article>
+          <article class="info-block">
+            <h3 class="info-block__title" data-i18n="howto_auto_title">Automation Savings Calculator</h3>
+            <p class="info-block__body" data-i18n="howto_auto_body">Enter task volume, time per task, hourly rate, error rate, build cost.</p>
+          </article>
+          <article class="info-block">
+            <h3 class="info-block__title" data-i18n="howto_cac_title">CAC + LTV Calculator</h3>
+            <p class="info-block__body" data-i18n="howto_cac_body">Enter marketing+sales spend, new customers, MRR, margin, churn.</p>
+          </article>
+          <article class="info-block">
+            <h3 class="info-block__title" data-i18n="howto_ab_title">A/B Sample Size Calculator</h3>
+            <p class="info-block__body" data-i18n="howto_ab_body">Enter baseline conversion, MDE, confidence, power, daily visitors.</p>
+          </article>
+          <article class="info-block">
+            <h3 class="info-block__title" data-i18n="howto_pricing_title">SaaS Pricing Calculator</h3>
+            <p class="info-block__body" data-i18n="howto_pricing_body">Set tier prices, customer mix, monthly acquisition, churn.</p>
+          </article>
+          <article class="info-block">
+            <h3 class="info-block__title" data-i18n="howto_copy_title">Copy Result button</h3>
+            <p class="info-block__body" data-i18n="howto_copy_body">After calculating, press Copy Result to put a formatted summary on your clipboard.</p>
+          </article>
+          <article class="info-block">
+            <h3 class="info-block__title" data-i18n="howto_lang_title">Language switching</h3>
+            <p class="info-block__body" data-i18n="howto_lang_body">The EN/RU selector in the top-right toggles language. Preference is saved locally.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ─── Glossary ─── -->
+      <section class="panel panel--info" id="panel-glossary" role="tabpanel">
+        <div class="info">
+          <p class="info-intro" data-i18n="glossary_intro">Quick definitions of every metric and parameter the calculators use.</p>
+
+          <h3 class="info-section-heading" data-i18n="glossary_seo_heading">SEO terms</h3>
+          <dl class="glossary">
+            <dt data-i18n="glossary_term_ctr">CTR (Click-Through Rate)</dt>
+            <dd data-i18n="glossary_def_ctr">Percentage of people who see your listing in search results and click on it.</dd>
+            <dt data-i18n="glossary_term_serp">SERP Position</dt>
+            <dd data-i18n="glossary_def_serp">Where your page appears for a given keyword.</dd>
+            <dt data-i18n="glossary_term_volume">Search Volume</dt>
+            <dd data-i18n="glossary_def_volume">How many times a keyword is searched per month.</dd>
+            <dt data-i18n="glossary_term_ramp">Ramp Curve</dt>
+            <dd data-i18n="glossary_def_ramp">The non-linear way SEO results compound over months.</dd>
+            <dt data-i18n="glossary_term_lead">Lead</dt>
+            <dd data-i18n="glossary_def_lead">A website visitor who completes a form or submits contact info.</dd>
+          </dl>
+
+          <h3 class="info-section-heading" data-i18n="glossary_saas_heading">SaaS / Unit economics</h3>
+          <dl class="glossary">
+            <dt data-i18n="glossary_term_arpu">ARPU</dt>
+            <dd data-i18n="glossary_def_arpu">Average Revenue Per User.</dd>
+            <dt data-i18n="glossary_term_mrr">MRR</dt>
+            <dd data-i18n="glossary_def_mrr">Monthly Recurring Revenue.</dd>
+            <dt data-i18n="glossary_term_arr">ARR</dt>
+            <dd data-i18n="glossary_def_arr">Annual Recurring Revenue.</dd>
+            <dt data-i18n="glossary_term_cac">CAC</dt>
+            <dd data-i18n="glossary_def_cac">Customer Acquisition Cost.</dd>
+            <dt data-i18n="glossary_term_ltv">LTV</dt>
+            <dd data-i18n="glossary_def_ltv">Lifetime Value.</dd>
+            <dt data-i18n="glossary_term_ratio">LTV:CAC Ratio</dt>
+            <dd data-i18n="glossary_def_ratio">LTV divided by CAC — SaaS health indicator.</dd>
+            <dt data-i18n="glossary_term_churn">Churn Rate</dt>
+            <dd data-i18n="glossary_def_churn">Percentage of customers who cancel each month.</dd>
+            <dt data-i18n="glossary_term_gm">Gross Margin</dt>
+            <dd data-i18n="glossary_def_gm">Revenue minus cost of goods sold, as a percentage.</dd>
+            <dt data-i18n="glossary_term_payback">CAC Payback</dt>
+            <dd data-i18n="glossary_def_payback">Months to recover acquisition cost.</dd>
+          </dl>
+
+          <h3 class="info-section-heading" data-i18n="glossary_ab_heading">A/B testing</h3>
+          <dl class="glossary">
+            <dt data-i18n="glossary_term_baseline">Baseline Conversion Rate</dt>
+            <dd data-i18n="glossary_def_baseline">Your current conversion rate before testing.</dd>
+            <dt data-i18n="glossary_term_mde">MDE</dt>
+            <dd data-i18n="glossary_def_mde">Minimum Detectable Effect — smallest improvement your test can reliably detect.</dd>
+            <dt data-i18n="glossary_term_confidence">Confidence Level</dt>
+            <dd data-i18n="glossary_def_confidence">Probability that your detected effect is real and not noise.</dd>
+            <dt data-i18n="glossary_term_power">Statistical Power</dt>
+            <dd data-i18n="glossary_def_power">Probability your test detects a real effect when one exists.</dd>
+            <dt data-i18n="glossary_term_significance">Statistical Significance</dt>
+            <dd data-i18n="glossary_def_significance">When B confidently beats or loses to A.</dd>
+          </dl>
+
+          <h3 class="info-section-heading" data-i18n="glossary_auto_heading">Automation</h3>
+          <dl class="glossary">
+            <dt data-i18n="glossary_term_payback_auto">Payback Period</dt>
+            <dd data-i18n="glossary_def_payback_auto">Months for monthly savings to equal one-time build cost.</dd>
+            <dt data-i18n="glossary_term_error">Error Rate</dt>
+            <dd data-i18n="glossary_def_error">Percentage of manual tasks that result in mistakes.</dd>
+            <dt data-i18n="glossary_term_hourly">Fully-Loaded Hourly Rate</dt>
+            <dd data-i18n="glossary_def_hourly">Total cost per hour of an employee including salary + benefits + overhead.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ─── About ─── -->
+      <section class="panel panel--info" id="panel-about" role="tabpanel">
+        <div class="info">
+          <article class="info-block">
+            <h3 class="info-block__title" data-i18n="about_built_title">Built by Global One Digital</h3>
+            <p class="info-block__body" data-i18n="about_built_body">We are a B2B SEO and automation agency working with Series A through Series C SaaS companies.</p>
+          </article>
+          <article class="info-block">
+            <h3 class="info-block__title" data-i18n="about_privacy_title">Privacy</h3>
+            <p class="info-block__body" data-i18n="about_privacy_body">No data leaves your browser. No analytics. No telemetry. No tracking pixels.</p>
+          </article>
+          <article class="info-block">
+            <h3 class="info-block__title" data-i18n="about_storage_title">What we store locally</h3>
+            <p class="info-block__body" data-i18n="about_storage_body">Just one thing: your language preference. Inputs are never saved.</p>
+          </article>
+          <article class="info-block">
+            <h3 class="info-block__title" data-i18n="about_open_title">Source-style</h3>
+            <p class="info-block__body" data-i18n="about_open_body">The extension ships as ~200 lines of readable JavaScript. Inspect every file via chrome://extensions.</p>
+          </article>
+          <article class="info-block">
+            <h3 class="info-block__title" data-i18n="about_services_title">Our services</h3>
+            <ul class="info-links">
+              <li><a href="https://development-web.com/seo/?utm_source=growth-math&utm_medium=extension&utm_campaign=about" target="_blank" rel="noopener" data-i18n="about_link_seo">B2B SaaS SEO</a></li>
+              <li><a href="https://development-web.com/business-process-automation/?utm_source=growth-math&utm_medium=extension&utm_campaign=about" target="_blank" rel="noopener" data-i18n="about_link_automation">Workflow automation</a></li>
+              <li><a href="https://development-web.com/llm-integration/?utm_source=growth-math&utm_medium=extension&utm_campaign=about" target="_blank" rel="noopener" data-i18n="about_link_ai">LLM integration</a></li>
+              <li><a href="https://development-web.com/n8n-consulting/?utm_source=growth-math&utm_medium=extension&utm_campaign=about" target="_blank" rel="noopener" data-i18n="about_link_n8n">n8n consulting</a></li>
+              <li><a href="https://development-web.com/blog/?utm_source=growth-math&utm_medium=extension&utm_campaign=about" target="_blank" rel="noopener" data-i18n="about_link_blog">Our B2B SaaS blog</a></li>
+              <li><a href="https://development-web.com/contacts/?utm_source=growth-math&utm_medium=extension&utm_campaign=about" target="_blank" rel="noopener" data-i18n="about_link_contact">Contact us</a></li>
+            </ul>
+            <a href="https://development-web.com/website-audit/?utm_source=growth-math&utm_medium=extension&utm_campaign=about-cta"
+               target="_blank" rel="noopener" class="info-cta" data-i18n="about_link_audit">Get a free B2B SEO audit</a>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app__footer">
+      <span class="footer__by" data-i18n="footer_made_by">Made by Global One Digital</span>
+      <a href="https://development-web.com/?utm_source=growth-math&utm_medium=extension&utm_campaign=footer" target="_blank" rel="noopener" class="footer__link" data-i18n="footer_website">Visit website</a>
+      <a href="https://development-web.com/website-audit/?utm_source=growth-math&utm_medium=extension&utm_campaign=audit-cta" target="_blank" rel="noopener" class="footer__link footer__link--accent" data-i18n="footer_audit">Get a free B2B SEO audit</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+growth-math-v*.zip
+.DS_Store
+Thumbs.db
+*.pyc
+__pycache__/
+promo/_raw/
+promo/screenshots/_raw/
+promo/screenshots/_wrapper.html
+.vscode/
+.idea/
