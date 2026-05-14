@@ -4,7 +4,7 @@
 > cross-browser extension. SEO ROI, Automation Savings, CAC + LTV, A/B
 > sample size, SaaS pricing → ARR forecast. No sign-up, no telemetry, EN+RU.
 
-[![Chrome Web Store](https://img.shields.io/badge/Chrome-Web%20Store-4285F4?logo=googlechrome&logoColor=white&style=flat-square)](https://chromewebstore.google.com/)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome-Web%20Store-4285F4?logo=googlechrome&logoColor=white&style=flat-square)](https://chromewebstore.google.com/detail/growth-math-%E2%80%94-b2b-marketi/iclmoijbocolfklfopinlbcbogagopfb)
 [![Firefox AMO](https://img.shields.io/badge/Firefox-AMO-FF7139?logo=firefox&logoColor=white&style=flat-square)](https://addons.mozilla.org/firefox/addon/growth-math/)
 [![Edge Add-ons](https://img.shields.io/badge/Edge-Add--ons-0078D4?logo=microsoftedge&logoColor=white&style=flat-square)](https://microsoftedge.microsoft.com/addons/)
 [![Opera Add-ons](https://img.shields.io/badge/Opera-Add--ons-FF1B2D?logo=opera&logoColor=white&style=flat-square)](https://addons.opera.com/extensions/)
@@ -69,7 +69,7 @@ Choose your browser:
 
 | Browser | Store |
 |---|---|
-| Chrome / Brave / Arc / Vivaldi | [Chrome Web Store](https://chromewebstore.google.com/) |
+| Chrome / Brave / Arc / Vivaldi | [Chrome Web Store](https://chromewebstore.google.com/detail/growth-math-%E2%80%94-b2b-marketi/iclmoijbocolfklfopinlbcbogagopfb) |
 | Firefox / Tor Browser | [Firefox AMO](https://addons.mozilla.org/firefox/addon/growth-math/) |
 | Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/) |
 | Opera | [Opera Add-ons](https://addons.opera.com/extensions/) |
