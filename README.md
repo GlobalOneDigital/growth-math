@@ -8,8 +8,11 @@
 [![Firefox AMO](https://img.shields.io/badge/Firefox-AMO-FF7139?logo=firefox&logoColor=white&style=flat-square)](https://addons.mozilla.org/firefox/addon/growth-math/)
 [![Edge Add-ons](https://img.shields.io/badge/Edge-Add--ons-0078D4?logo=microsoftedge&logoColor=white&style=flat-square)](https://microsoftedge.microsoft.com/addons/)
 [![Opera Add-ons](https://img.shields.io/badge/Opera-Add--ons-FF1B2D?logo=opera&logoColor=white&style=flat-square)](https://addons.opera.com/extensions/)
+[![YouTube Tutorials](https://img.shields.io/badge/YouTube-25%20Tutorials-FF0000?logo=youtube&logoColor=white&style=flat-square)](https://www.youtube.com/playlist?list=PL43f4bQAcSGPPftRksnpxNqCQkONmtWf6)
 
 [**Website**](https://development-web.com/) ·
+[**All 25 calculators**](https://development-web.com/tools/) ·
+[**Video tutorials**](https://www.youtube.com/channel/UChWaHfC8nZD7Cq7UwHsQBhA) ·
 [**B2B SaaS SEO**](https://development-web.com/seo/) ·
 [**Workflow Automation**](https://development-web.com/business-process-automation/) ·
 [**Free SEO Audit**](https://development-web.com/website-audit/)
